@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>You worm the dog. Who worms the garden?</title>
+<title>Worming the dog is only half the job.</title>
 <style>
 *{box-sizing:border-box;margin:0}
 body{font:400 1.2rem/1.5 "Avenir Next",Avenir,"Segoe UI",Ubuntu,system-ui,sans-serif;color:#1d2a17;background:#2b1d14}
@@ -12,34 +12,34 @@ body{font:400 1.2rem/1.5 "Avenir Next",Avenir,"Segoe UI",Ubuntu,system-ui,sans-s
 .above{overflow:hidden;background:#dfe8c8;position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:clamp(48px,10vh,120px) 0}
 h1{color:#5f7a4a;font-size:clamp(1.6rem,8.2vw,4.5rem);line-height:1.05;letter-spacing:-.035em;font-weight:800;text-wrap:balance}
 h1 span{display:block}
+.who{width:fit-content;margin-bottom:16px;padding:5px 16px;border-radius:999px;background:#c8540a;color:#fff;font-size:1rem;font-weight:700}
 .chain{margin-top:clamp(24px,4vh,40px);max-width:calc(63ch + 80px);padding:26px 40px;margin-left:-40px;border-radius:64px;background:#f8faee80;font-size:clamp(1.25rem,2.3vw,1.65rem);line-height:1.42}
 .grass{display:block;position:relative;width:100%;height:26px;margin-top:-26px}
 .shrub{position:absolute;left:64%;bottom:8px;height:88%;width:auto;max-width:none;transform:translateX(-50%);opacity:.12}
 .above .in{position:relative}
 .train{position:absolute;left:max(24px,calc(50vw - 660px));bottom:10px;width:130px;height:auto;opacity:.3}
-.worm{position:absolute;right:max(24px,calc(50vw - 660px));bottom:10px;width:130px;height:auto;opacity:.3}
+.worm{position:absolute;right:max(195px,calc(50vw - 660px));bottom:10px;width:130px;height:auto;opacity:.3}
 .below{flex:1;color:#f3e8da;padding:clamp(48px,10vh,104px) 0;
 background:#2b1d14}
 a{display:inline-block;margin-top:20px;padding:14px 26px;border-radius:6px;background:#ffd27a;color:#2b1d14;font-weight:700;text-decoration:none}
 a:hover{background:#ffe2a8}a:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .ask{font-size:.9rem;font-style:italic}
-.facts i{font-style:inherit}
-/* The marker is a band as wide as the sentence. It waits on the left, covers the sentence, then leaves to the right; scrolling up runs it backwards. */
-.s{border-radius:4px;background:linear-gradient(90deg,transparent 33.333%,#ffe3a0 0 66.667%,transparent 0) no-repeat 101% 0/300% 100%;transition:background-position .9s ease-in-out,color .9s ease-in-out,-webkit-text-stroke-width .9s ease-in-out}.ask a{transition:-webkit-text-stroke-width .9s ease-in-out}
-.s.on{background-position:50% 0}.s.past{background-position:-1% 0}
-@media(prefers-reduced-motion:reduce){.s,.ask a{transition:none}}
+/* The lines appear one by one and the box grows with them. The stage keeps room for the full box, so the title never moves. */
+.s{display:grid;grid-template-rows:1fr}.fact{display:block;min-height:0;overflow:hidden}.s+.s .fact{padding-top:.5em}
+.js .s{grid-template-rows:0fr;opacity:0;transition:grid-template-rows .8s ease-in-out,opacity .9s ease-out}
+.js .s:not(.on) .fact{padding-top:0}.fact{transition:padding .8s ease-in-out}
+.js .s.on,.js .full .s{grid-template-rows:1fr;opacity:1}.js .full .s+.s .fact{padding-top:.5em}
+.ask{margin-top:14px}.js .ask{opacity:0;pointer-events:none;transition:opacity .9s ease-out .6s}.js .ask.on{opacity:1;pointer-events:auto}
+.js .still *{transition:none!important}
+@media(prefers-reduced-motion:reduce){.js .s,.js .fact,.js .ask{transition:none}}
 .ask a{display:inline;margin:0;padding:4px 0;background:none;color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .ask a:hover{background:none;color:#456628}.ask a:focus-visible{outline-color:#1d2a17}
-/* Bold and color appear when the highlight first reaches a sentence. The bold is a thin outline, so the letters keep their width and no line jumps. */
-.chain b,.chain .ask a{font-weight:400}
-.s,.ask a{-webkit-text-stroke:0 currentColor}
-.green.seen,.hot .seen,.ask.seen a{-webkit-text-stroke-width:.045em}
-.green.seen{color:#5f7a4a}.hot .seen{color:#d9600f}
+.hot{color:#d9600f}.green{color:#5f7a4a}
 @media(max-width:1330px){.above{padding-bottom:150px}.worm,.train{width:min(105px,20.5vw)}}
-@media(max-width:1330px){.chain{margin-left:0}}
-@media(max-width:720px){.ask{font-size:.85rem}.chain{margin:24px -10px 0;padding:22px 24px;border-radius:36px}body{font-size:1.08rem}}
+@media(max-width:1330px){.chain{margin-left:0}.ask{padding-left:40px}}
+@media(max-width:720px){.ask{font-size:.85rem;padding-left:14px}.chain{margin:24px -10px 0;padding:22px 24px;border-radius:36px}body{font-size:1.08rem}}
 .why{background:#f8faee;color:#1d2a17;padding:clamp(40px,8vh,80px) 0}
-.sowhat{background:#5d8138;color:#fff;padding:clamp(48px,10vh,104px) 0}.sowhat p{max-width:62ch}
+.sowhat{background:#5d8138;color:#fff;padding:clamp(48px,10vh,104px) 0}.sowhat p{max-width:62ch}.sowhat p+p{margin-top:.9em}
 .sowhat h2{color:#fff}.below h2{color:#ffd27a}
 .below h2,.sowhat h2{font-size:clamp(1.8rem,3.6vw,2.9rem);line-height:1.1;letter-spacing:-.02em;font-weight:800;margin-bottom:28px}
 .qa details{border-top:1px solid #5e4636;max-width:820px}.qa details:last-child{border-bottom:1px solid #5e4636}
@@ -57,22 +57,38 @@ a:hover{background:#ffe2a8}a:focus-visible{outline:3px solid #fff;outline-offset
 .why .us{background:#dfe8c8}
 .why thead .us{border-radius:14px 14px 0 0}.why tbody tr:last-child .us{border-radius:0 0 14px 14px}
 @media(max-width:960px){.why tbody tr:first-child{border-top:0}.why table,.why tbody,.why tr,.why th,.why td{display:block}.why th:first-child{width:auto}.why thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.why tbody tr{padding:24px 0}.why tbody th{padding:0 0 10px;font-size:1.2rem}.why td{padding:8px 0}.why td::before{content:attr(data-who);display:block;font-size:.9rem;font-weight:700;color:#5f7a4a}.why td.us,.why tbody tr:last-child .us{margin-top:8px;padding:14px 16px;border-radius:14px}.why .us::before{color:#1d2a17}}
-.talk{position:fixed;z-index:10;top:16px;right:16px;margin:0;padding:12px 24px;border-radius:999px;font-size:.95rem;line-height:1.35;font-weight:400;text-align:center;text-wrap:balance;box-shadow:0 4px 18px #2b1d1440}
-.talk b{font-weight:800}.talk.small .more{display:none}
+.talk{position:fixed;z-index:10;bottom:max(16px,env(safe-area-inset-bottom));right:16px;margin:0;padding:12px 24px;border-radius:999px;font-size:.95rem;line-height:1.35;font-weight:400;text-align:center;text-wrap:balance;box-shadow:0 4px 18px #2b1d1440}
+.talk b{font-weight:800}
 .talk:focus-visible{outline-color:#1d2a17}
-@media(max-width:720px){.talk{top:10px;right:10px;padding:10px 20px;font-size:.85rem}}
-@media(max-width:1330px){.above{padding-top:120px}}
+@media(max-width:720px){.talk{right:10px;padding:12px 20px}}
 </style>
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-<a class="talk" href="https://wa.me/34699436264?text=Hey%2C%20I%20have%20seen%20your%20site%2C%20I%27m%20happy%20to%20chat%21%20%3A%29" target="_blank" rel="noopener"><span class="more">Dog owner in Valencia? Tell us what you need. No sales. </span><b>Let’s talk! ❤️</b></a>
+<a class="talk" href="https://wa.me/34699436264?text=Hey%2C%20I%20have%20seen%20your%20site%2C%20I%27m%20happy%20to%20chat%21%20%3A%29" target="_blank" rel="noopener"><b>Let’s talk! ❤️</b></a>
 <header class="hero">
 <div class="above"><img class="shrub" src="shrub-cutout.webp" alt="" width="1354" height="910"><div class="in">
-<h1>You worm the dog. <span>Who worms the garden?</span></h1>
-<p class="chain"><span class="facts"><i class="s">Wormed dogs still drop worm eggs.</i> <i class="s">Larvae survive in soil for years.</i> <i class="s">Kids swallow them.</i> <b class="green s">Larvae burrow through major organs.</b> <i class="s">Trigger the immune system.</i> <i class="s">Infected kids have nearly twice the odds of asthma.</i> <b class="hot"><i class="s">1 in 5 people worldwide have had it.</i> <i class="s">Most never knew.</i></b></span> <span class="ask s">Fact check with <a data-ask="https://www.google.com/search?udm=50&amp;q=" href="https://www.google.com/search?udm=50" target="_blank" rel="noopener">Gemini</a> or <a data-ask="https://chatgpt.com/?q=" href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a><!-- HIDDEN until the testimonies and research pages exist, then bring back: , or read <a href="testimonies.html#vets">vet</a> or <a href="testimonies.html#pediatricians">ped</a> testimonies, or <a href="research.html">research</a> --></span></p>
+<p class="who">Kids + dog + garden?</p>
+<h1>Worming the dog <span>is only half the job.</span></h1>
+<div class="stage">
+<p class="chain">
+<span class="s"><span class="fact">Wormed dogs still drop worm eggs. Larvae survive in soil for years.</span></span>
+<span class="s"><span class="fact">Kids swallow them. <b class="green">Larvae burrow through their organs.</b></span></span>
+<span class="s"><span class="fact">Infected kids have nearly twice the odds of asthma.</span></span>
+<span class="s"><span class="fact"><b class="hot">1 in 5 people worldwide have had it. Most never knew.</b></span></span>
+</p>
+<p class="ask">Fact check with <a data-ask="https://www.google.com/search?udm=50&amp;q=" href="https://www.google.com/search?udm=50" target="_blank" rel="noopener">Gemini</a> or <a data-ask="https://chatgpt.com/?q=" href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a><!-- HIDDEN until the testimonies and research pages exist, then bring back: , or read <a href="testimonies.html#vets">vet</a> or <a href="testimonies.html#pediatricians">ped</a> testimonies, or <a href="research.html">research</a> --></p>
+</div>
 </div><img class="train" src="train-cutout.webp" alt="A toy train lying upside down in the grass" width="680" height="430"><img class="worm" src="poopworm-cutout.webp" alt="A worried worm sticking out of a dog poop" width="640" height="688"></div>
-<svg class="grass" aria-hidden="true"><defs><pattern id="g" width="22" height="26" patternUnits="userSpaceOnUse"><path d="M0 26V12L4 2l3 11 5-9 3 10 4-8 3 6v14z" fill="#5d8138"/><path d="M0 20h22v6H0z" fill="#2b1d14"/></pattern></defs><rect width="100%" height="26" fill="url(#g)"/></svg>
+<svg class="grass" aria-hidden="true"><defs><pattern id="g" width="22" height="26" patternUnits="userSpaceOnUse"><path d="M0 26V12L4 2l3 11 5-9 3 10 4-8 3 6v14z" fill="#5d8138"/><path d="M0 20h22v6H0z" fill="#5d8138"/></pattern></defs><rect width="100%" height="26" fill="url(#g)"/></svg>
 </header>
+
+<section class="sowhat" id="so-what"><div class="in">
+<h2>No shit?</h2>
+<p>No shit. Every line can be checked.</p>
+<p><b>Is it dangerous?</b> For most people, no. Most never notice.</p>
+<p><b>Is it healthy?</b> Larvae in the liver and lungs, rarely the brain, for months, possibly years. They set off your immune system, then steer it so they can survive. What that does in the long run is still being researched. You tell us.</p>
+</div></section>
 
 <section class="below intro" id="why"><div class="in">
 <h2>Why us?</h2>
@@ -108,7 +124,7 @@ a:hover{background:#ffe2a8}a:focus-visible{outline:3px solid #fff;outline-offset
 </ul>
 <p>A regular stool test can take the place of routine worming tablets, but not of heartworm prevention. Ask your vet what fits your dog. <a id="ask-worming" href="https://www.google.com/search?udm=50" target="_blank" rel="noopener">What the research says about worming</a></p></details>
 <details><summary>Is this really dangerous?</summary><p>Every time a person touches a pathogen, it’s a roll of the dice. The more contact and the weaker the immune system, the higher the risk. We don’t sterilize your garden. We make sure the dice are rolled far less often.</p>
-<p>And the worm is a fact, not a theory. 1 in 5 people worldwide have had it, 1 in 10 in Europe. The larvae can move through the body for years, reach the liver, lungs, eyes and brain, and cause inflammation. <a href="https://www.google.com/search?q=toxocara+canis+human+asthma+autoimmune+disease&amp;oq=toxocara+canis+human+asthma+autoimmune+disease" target="_blank" rel="noopener">Look it up yourself</a></p></details>
+<p>And the worm is a fact, not a theory. 1 in 5 people worldwide have had it, 1 in 10 in Europe. The larvae can move through the body for months, possibly years, reach the liver, lungs, eyes and brain, and cause inflammation. <a href="https://www.google.com/search?q=toxocara+canis+human+asthma+autoimmune+disease&amp;oq=toxocara+canis+human+asthma+autoimmune+disease" target="_blank" rel="noopener">Look it up yourself</a></p></details>
 <details><summary>Is it a problem here in Valencia?</summary><p>In 14 city parks, about 1 in 9 soil samples had roundworm eggs. The playgrounds had none. Numbers in Spain vary between 4% and 17%, depending on location and time.</p></details>
 <details><summary>What if my dog gets sick?</summary><p>We give you a clear, simple-to-follow protocol that helps you make informed decisions. There is also a first aid box just for the dog, sold separately. We also curate products that make life easier and safer.</p></details>
 <details><summary>I’m pregnant. Is the dog a danger?</summary><p>Ask your doctor about toxoplasmosis. It comes from cats, not dogs, and more often from undercooked meat than from a garden. If we find cat poop, we tell you the same day.</p></details>
@@ -126,7 +142,7 @@ Look up these studies about roundworm (Toxocara) before answering:
 - Asthma in children: odds ratio 1.91, 17 studies. https://pubmed.ncbi.nlm.nih.gov/29573999/
 - Years in soil: https://pubmed.ncbi.nlm.nih.gov/26152039/
 - Years in the body: https://pubmed.ncbi.nlm.nih.gov/32381197/`;
-const q=encodeURIComponent('This describes a complex topic in very few, simple words. With that in mind, is it true? -- '+document.querySelector('.facts').textContent.trim()+studies);
+const q=encodeURIComponent('This describes a complex topic in very few, simple words. With that in mind, is it true? -- '+[...document.querySelectorAll('.fact')].map(f=>f.textContent).join(' ')+studies);
 document.querySelectorAll('[data-ask]').forEach(a=>a.href=a.dataset.ask+q);
 // The worming link in the Q&A asks Google's AI these questions, with the sources to read first.
 const worming=`Read these publications before answering:
@@ -142,16 +158,19 @@ Then answer in simple words, and say which publication each answer comes from:
 3. Does worming every month close that gap, and why are vets careful with it?
 4. Can regular stool tests take the place of routine worming? And of heartworm prevention?`;
 document.getElementById('ask-worming').href+='&q='+encodeURIComponent(worming);
-// Highlight: at the top of the page one scroll gesture (wheel, swipe or key) moves it exactly one sentence, however big the gesture.
-// The page itself starts to scroll with the first gesture after the last sentence. The scrollbar, Home and End are left alone.
-const lines=[...document.querySelectorAll('.s')],chain=document.querySelector('.chain');
+// Subtitle: at the top of the page one scroll gesture down (wheel, swipe or key) reveals exactly one more line, however big the gesture.
+// Lines stay once shown, and the page scrolls normally after the last one. The scrollbar, Home, End and Tab are left alone and show everything.
+const lines=[...document.querySelectorAll('.s')],stage=document.querySelector('.stage'),ask=document.querySelector('.ask');
 let at=0,stepped=0;
-const show=()=>lines.forEach((l,i)=>{l.classList.toggle('on',i===at);l.classList.toggle('past',i<at);if(i<=at)l.classList.add('seen')});
+const show=()=>{lines.forEach((l,i)=>l.classList.toggle('on',i<=at));ask.classList.toggle('on',at===lines.length-1)};
+const all=()=>{at=lines.length-1;show()};
+stage.addEventListener('focusin',all);
+addEventListener('scroll',()=>{if(scrollY>hold()+80)all()},{passive:true});
 // On very short screens the page first moves just enough to show the whole subtitle.
-const hold=()=>Math.max(0,Math.ceil(chain.getBoundingClientRect().bottom+scrollY+12-innerHeight));
-const can=d=>scrollY<=hold()+2&&(d>0?at<lines.length-1:at>0);
+const hold=()=>Math.max(0,Math.ceil(stage.getBoundingClientRect().bottom+scrollY+12-innerHeight));
+const can=d=>d>0&&at<lines.length-1&&scrollY<=hold()+2;
 const step=d=>{if(!can(d))return;at+=d;stepped=performance.now();show();if(hold())scrollTo({top:hold(),behavior:'smooth'})};
-// Wheel and trackpad: events less than 150 ms apart are one gesture. Someone who keeps turning gets one sentence every 0.9 s.
+// Wheel and trackpad: events less than 150 ms apart are one gesture. Someone who keeps turning gets one line every 0.9 s.
 let last=0,dir=0,ours=false;
 addEventListener('wheel',e=>{
   if(e.ctrlKey||!e.deltaY||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
@@ -161,7 +180,7 @@ addEventListener('wheel',e=>{
   else if(ours&&now-stepped>900&&(e.deltaMode||Math.abs(e.deltaY)>=40))step(d);
   if(ours&&e.cancelable)e.preventDefault();
 },{passive:false});
-// Touch: one swipe, one sentence.
+// Touch: one swipe, one line.
 let y0=0,swipe='';
 addEventListener('touchstart',e=>{y0=e.touches[0].clientY;swipe=e.touches.length>1?'native':''},{passive:true});
 addEventListener('touchmove',e=>{
@@ -179,11 +198,9 @@ addEventListener('keydown',e=>{
   e.preventDefault();
   if(!e.repeat||performance.now()-stepped>900)step(d);
 });
-show();
-// The pill shows its full text at the top of the page, and only "Let’s talk! ❤️" once you scroll.
-// It opens again when the Q&A reaches the top of the window, or at the end of the page on screens too tall for that.
-const talk=document.querySelector('.talk'),qa=document.getElementById('questions'),fit=()=>talk.classList.toggle('small',scrollY>80&&qa.getBoundingClientRect().top>=1&&scrollY+innerHeight<document.documentElement.scrollHeight-2);
-addEventListener('scroll',fit,{passive:true});addEventListener('resize',fit);fit();
+// Measure the finished box once, without animation, and keep that much room free.
+const room=()=>{stage.style.minHeight='';stage.classList.add('still','full');const h=stage.offsetHeight;stage.classList.remove('full');stage.style.minHeight=h+'px';stage.offsetHeight;stage.classList.remove('still')};
+show();room();addEventListener('load',room);addEventListener('resize',room);
 </script>
 </body>
 </html>
