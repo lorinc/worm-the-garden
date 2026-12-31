@@ -24,8 +24,9 @@ a{display:inline-block;margin-top:20px;padding:14px 26px;border-radius:6px;backg
 a:hover{background:#ffe2a8}a:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .ask{font-size:.9rem;font-style:italic}
 .facts i{font-style:inherit}
-.s{border-radius:4px;background:linear-gradient(#ffe3a0,#ffe3a0) no-repeat 0 0/0% 100%;transition:background-size .9s ease-in-out,color .9s ease-in-out,-webkit-text-stroke-width .9s ease-in-out}.ask a{transition:-webkit-text-stroke-width .9s ease-in-out}
-.s.on{background-size:100% 100%}
+/* The marker is a band as wide as the sentence. It waits on the left, covers the sentence, then leaves to the right; scrolling up runs it backwards. */
+.s{border-radius:4px;background:linear-gradient(90deg,transparent 33.333%,#ffe3a0 0 66.667%,transparent 0) no-repeat 101% 0/300% 100%;transition:background-position .9s ease-in-out,color .9s ease-in-out,-webkit-text-stroke-width .9s ease-in-out}.ask a{transition:-webkit-text-stroke-width .9s ease-in-out}
+.s.on{background-position:50% 0}.s.past{background-position:-1% 0}
 @media(prefers-reduced-motion:reduce){.s,.ask a{transition:none}}
 .ask a{display:inline;margin:0;padding:4px 0;background:none;color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .ask a:hover{background:none;color:#456628}.ask a:focus-visible{outline-color:#1d2a17}
@@ -38,7 +39,9 @@ a:hover{background:#ffe2a8}a:focus-visible{outline:3px solid #fff;outline-offset
 @media(max-width:1330px){.chain{margin-left:0}}
 @media(max-width:720px){.ask{font-size:.85rem}.chain{margin:24px -10px 0;padding:22px 24px;border-radius:36px}body{font-size:1.08rem}}
 .why{background:#f8faee;color:#1d2a17;padding:clamp(40px,8vh,80px) 0}
-.below h2{color:#ffd27a;font-size:clamp(1.8rem,3.6vw,2.9rem);line-height:1.1;letter-spacing:-.02em;font-weight:800;margin-bottom:28px}
+.sowhat{background:#5d8138;color:#fff;padding:clamp(48px,10vh,104px) 0}.sowhat p{max-width:62ch}
+.sowhat h2{color:#fff}.below h2{color:#ffd27a}
+.below h2,.sowhat h2{font-size:clamp(1.8rem,3.6vw,2.9rem);line-height:1.1;letter-spacing:-.02em;font-weight:800;margin-bottom:28px}
 .qa details{border-top:1px solid #5e4636;max-width:820px}.qa details:last-child{border-bottom:1px solid #5e4636}
 .qa summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;padding:18px 0;font-weight:700}
 .qa summary::-webkit-details-marker{display:none}.qa summary::after{content:"+";color:#ffd27a;font-size:1.5rem;line-height:1.2}.qa details[open] summary::after{content:"\2212"}
@@ -143,7 +146,7 @@ document.getElementById('ask-worming').href+='&q='+encodeURIComponent(worming);
 // The page itself starts to scroll with the first gesture after the last sentence. The scrollbar, Home and End are left alone.
 const lines=[...document.querySelectorAll('.s')],chain=document.querySelector('.chain');
 let at=0,stepped=0;
-const show=()=>lines.forEach((l,i)=>{l.classList.toggle('on',i===at);if(i<=at)l.classList.add('seen')});
+const show=()=>lines.forEach((l,i)=>{l.classList.toggle('on',i===at);l.classList.toggle('past',i<at);if(i<=at)l.classList.add('seen')});
 // On very short screens the page first moves just enough to show the whole subtitle.
 const hold=()=>Math.max(0,Math.ceil(chain.getBoundingClientRect().bottom+scrollY+12-innerHeight));
 const can=d=>scrollY<=hold()+2&&(d>0?at<lines.length-1:at>0);
