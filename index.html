@@ -45,9 +45,9 @@ a:hover{background:#ffe2a8}a:focus-visible{outline:3px solid #fff;outline-offset
 .below h2,.sowhat h2{font-size:clamp(1.8rem,3.6vw,2.9rem);line-height:1.1;letter-spacing:-.02em;font-weight:800;margin-bottom:28px}
 .qa details{border-top:1px solid #5e4636;max-width:820px}.qa details:last-child{border-bottom:1px solid #5e4636}
 .qa summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;padding:18px 0;font-weight:700}
-.qa summary::-webkit-details-marker{display:none}.qa summary::after{content:"+";color:#ffd27a;font-size:1.5rem;line-height:1.2}.qa details[open] summary::after{content:"\2212"}
+.qa summary::-webkit-details-marker{display:none}.qa summary::after{content:"+";color:#ffd27a;font-size:1.5rem;line-height:1.2}.qa details[open]:not(.closing) summary::after{content:"\2212"}
 .qa summary:hover{color:#ffd27a}.qa summary:focus-visible{outline:3px solid #fff;outline-offset:3px}
-.qa details p,.qa ul{max-width:62ch;margin:0 40px 14px 0}.qa ul{padding-left:1.2em}.qa li{margin-bottom:10px}.qa details>:last-child{margin-bottom:24px}
+.qa details p,.qa ul{max-width:62ch;margin:0 40px 14px 0}.qa ul{padding-left:1.2em}.qa li{margin-bottom:10px}.qa details>:last-child:not(.a),.qa .a>:last-child{margin-bottom:24px}.qa .a{display:flow-root;overflow:hidden}
 .qa p a{display:inline;margin:0;padding:0;background:none;color:#ffd27a;font-weight:600;text-decoration:underline;text-underline-offset:3px}.qa p a:hover{background:none;color:#fff}
 .limits{max-width:68ch}.why .limits{margin-bottom:28px}.steps{max-width:68ch;margin:1.2em 0;padding-left:1.4em}.steps li{padding-left:.3em}.steps li+li{margin-top:.7em}.steps li::marker{color:#ffd27a;font-weight:800}.limits b{font-weight:700}
 .why table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:1.05rem;line-height:1.4}
@@ -213,6 +213,26 @@ addEventListener('keydown',e=>{
 // Measure the finished box once, without animation, and keep that much room free.
 const room=()=>{stage.style.minHeight='';stage.classList.add('still','full');const h=stage.offsetHeight;stage.classList.remove('full');stage.style.minHeight=h+'px';stage.offsetHeight;stage.classList.remove('still')};
 show();room();addEventListener('load',room);addEventListener('resize',room);
+// Q&A: opening one answer calmly closes the others. The question you tapped stays where it is on the screen.
+const items=[...document.querySelectorAll('.qa details')],calm=matchMedia('(prefers-reduced-motion:reduce)').matches?0:450;
+items.forEach(d=>{const a=document.createElement('div');a.className='a';a.append(...[...d.children].slice(1));d.append(a);d.a=a});
+const slide=(d,open)=>{
+  const a=d.a,from=d.open?a.offsetHeight:0;
+  if(d.move)d.move.cancel();
+  d.classList.toggle('closing',!open);d.open=true;
+  const to=open?a.offsetHeight:0,m=d.move=a.animate([{height:from+'px',opacity:open&&!from?0:1},{height:to+'px',opacity:open?1:0}],{duration:calm,easing:'ease-in-out',fill:'forwards'});
+  m.onfinish=()=>{if(!open)d.open=false;d.classList.remove('closing');d.move=null;m.cancel()};
+};
+let hands=0;['wheel','touchmove'].forEach(t=>addEventListener(t,()=>hands=1,{passive:true}));
+items.forEach(d=>d.querySelector('summary').addEventListener('click',e=>{
+  e.preventDefault();
+  const opening=!d.open||d.classList.contains('closing'),q=e.currentTarget,top=q.getBoundingClientRect().top,end=performance.now()+calm+60;
+  if(opening)items.forEach(o=>{if(o!==d&&o.open&&!o.classList.contains('closing'))slide(o,false)});
+  slide(d,opening);
+  hands=0;
+  const stay=()=>{if(hands)return;const off=q.getBoundingClientRect().top-top;if(Math.abs(off)>.5)scrollBy(0,off);if(performance.now()<end)requestAnimationFrame(stay)};
+  stay();
+}));
 </script>
 </body>
 </html>
