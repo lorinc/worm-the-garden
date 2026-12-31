@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Desparasitar al perro es solo la mitad del trabajo.</title>
+<link rel="alternate" hreflang="en" href="https://lorinc.github.io/worm-the-garden/"><link rel="alternate" hreflang="es" href="https://lorinc.github.io/worm-the-garden/es/"><link rel="alternate" hreflang="x-default" href="https://lorinc.github.io/worm-the-garden/">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font:400 1.2rem/1.5 "Avenir Next",Avenir,"Segoe UI",Ubuntu,system-ui,sans-serif;color:#1d2a17;background:#2b1d14}
+.hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
+.in{width:100%;max-width:1180px;margin:0 auto;padding:0 clamp(20px,5vw,56px)}
+.above{overflow:hidden;background:#dfe8c8;position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:clamp(48px,10vh,120px) 0}
+h1{color:#5f7a4a;font-size:clamp(1.6rem,8.2vw,4.5rem);line-height:1.05;letter-spacing:-.035em;font-weight:800;text-wrap:balance}
+h1 span{display:block}
+.who{width:fit-content;margin-bottom:16px;padding:5px 16px;border-radius:999px;background:#c8540a;color:#fff;font-size:1rem;font-weight:700}
+.chain{margin-top:clamp(24px,4vh,40px);max-width:calc(63ch + 80px);padding:26px 40px;margin-left:-40px;border-radius:64px;background:#f8faee80;font-size:clamp(1.25rem,2.3vw,1.65rem);line-height:1.42}
+.grass{display:block;position:relative;width:100%;height:26px;margin-top:-26px}
+.shrub{position:absolute;left:64%;bottom:8px;height:88%;width:auto;max-width:none;transform:translateX(-50%);opacity:.12}
+.above .in{position:relative}
+.train{position:absolute;left:max(24px,calc(50vw - 660px));bottom:10px;width:130px;height:auto;opacity:.3}
+.worm{position:absolute;right:max(195px,calc(50vw - 660px));bottom:10px;width:130px;height:auto;opacity:.3}
+.below{flex:1;color:#f3e8da;padding:clamp(48px,10vh,104px) 0;
+background:#2b1d14}
+a{display:inline-block;margin-top:20px;padding:14px 26px;border-radius:6px;background:#ffd27a;color:#2b1d14;font-weight:700;text-decoration:none}
+a:hover{background:#ffe2a8}a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.ask{font-size:.9rem;font-style:italic}
+/* The lines appear one by one and the box grows with them. The stage keeps room for the full box, so the title never moves. */
+.s{display:grid;grid-template-rows:1fr}.fact{display:block;min-height:0;overflow:hidden}.s+.s .fact{padding-top:.5em}
+.js .s{grid-template-rows:0fr;opacity:0;transition:grid-template-rows .8s ease-in-out,opacity .9s ease-out}
+.js .s:not(.on) .fact{padding-top:0}.fact{transition:padding .8s ease-in-out}
+.js .s.on,.js .full .s{grid-template-rows:1fr;opacity:1}.js .full .s+.s .fact{padding-top:.5em}
+.ask{margin-top:14px}.js .ask{opacity:0;pointer-events:none;transition:opacity .9s ease-out .6s}.js .ask.on{opacity:1;pointer-events:auto}
+.js .still *{transition:none!important}
+@media(prefers-reduced-motion:reduce){.js .s,.js .fact,.js .ask{transition:none}}
+.ask a{display:inline;margin:0;padding:4px 0;background:none;color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.ask a:hover{background:none;color:#456628}.ask a:focus-visible{outline-color:#1d2a17}
+.hot{color:#d9600f}.green{color:#5f7a4a}
+@media(max-width:1330px){.above{padding-bottom:150px}.worm,.train{width:min(105px,20.5vw)}}
+@media(max-width:1330px){.chain{margin-left:0}.ask{padding-left:40px}}
+@media(max-width:720px){.ask{font-size:.85rem;padding-left:14px}.chain{margin:24px -10px 0;padding:22px 24px;border-radius:36px}body{font-size:1.08rem}}
+.why{background:#c9d9a6;color:#1d2a17;padding:clamp(40px,8vh,80px) 0}
+.intro,.qa{position:relative}.soil{position:absolute;left:0;bottom:calc(100% - 1px);display:block;width:100%;height:14px}.soil.under{bottom:auto;top:calc(100% - 1px);transform:scaleY(-1)}
+.sowhat{background:#507230;color:#fff;padding:clamp(48px,10vh,104px) 0}.sowhat p{max-width:62ch}.sowhat p+p{margin-top:.9em}.check{font-size:.9rem;font-style:italic}.check a{font-weight:600!important}.sowhat a{display:inline;margin:0;padding:0;background:none;color:inherit;font-weight:inherit;text-decoration:underline;text-underline-offset:3px}.sowhat a:hover{background:none;color:#ffd27a}
+.sowhat h2{color:#fff}.below h2{color:#ffd27a}
+.why h2{color:#4a6438}
+.below h2,.sowhat h2,.why h2{font-size:clamp(1.8rem,3.6vw,2.9rem);line-height:1.1;letter-spacing:-.02em;font-weight:800;margin-bottom:28px}
+.qa details{border-top:1px solid #5e4636;max-width:820px}.qa details:last-child{border-bottom:1px solid #5e4636}
+.qa summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;padding:18px 0;font-weight:700}
+.qa summary::-webkit-details-marker{display:none}.qa summary::after{content:"+";color:#ffd27a;font-size:1.5rem;line-height:1.2}.qa details[open]:not(.closing) summary::after{content:"\2212"}
+.qa summary:hover{color:#ffd27a}.qa summary:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.qa details p,.qa ul{max-width:62ch;margin:0 40px 14px 0}.qa ul{padding-left:1.2em}.qa li{margin-bottom:10px}.qa details>:last-child:not(.a),.qa .a>:last-child{margin-bottom:24px}.qa .a{display:flow-root;overflow:hidden}
+.qa p a{display:inline;margin:0;padding:0;background:none;color:#ffd27a;font-weight:600;text-decoration:underline;text-underline-offset:3px}.qa p a:hover{background:none;color:#fff}
+.limits{max-width:68ch}.why .limits{margin-bottom:28px}.steps{max-width:68ch;margin:1.2em 0;padding-left:1.4em}.steps li{padding-left:.3em}.steps li+li{margin-top:.7em}.steps li::marker{color:#ffd27a;font-weight:800}.limits b{font-weight:700}
+.why table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:1.05rem;line-height:1.4}
+.why th,.why td{padding:20px 14px;text-align:left;vertical-align:top;font-weight:400}
+.why thead th{font-weight:700;padding-top:14px;padding-bottom:14px}
+.why tbody tr{border-top:1px solid #98ab70}
+.why th:first-child{padding-left:0;width:23%}.why th:nth-child(2){width:27%}.why th:nth-child(3){width:19%}
+.why .us{background:#dfe8c8}
+.why thead .us{border-radius:14px 14px 0 0}.why tbody tr:last-child .us{border-radius:0 0 14px 14px}
+@media(max-width:960px){.why tbody tr:first-child{border-top:0}.why table,.why tbody,.why tr,.why th,.why td{display:block}.why th:first-child{width:auto}.why thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.why tbody tr{padding:24px 0}.why tbody th{padding:0 0 10px;font-size:1.2rem}.why td{padding:8px 0}.why td::before{content:attr(data-who);display:block;font-size:.9rem;font-weight:700;color:#435b32}.why td.us,.why tbody tr:last-child .us{margin-top:8px;padding:14px 16px;border-radius:14px}.why .us::before{color:#1d2a17}}
+.lang{position:absolute;z-index:2;top:12px;right:clamp(16px,4vw,40px);margin:0;padding:6px 4px;background:none;color:#4a6438;font-size:.95rem;font-weight:700;text-decoration:underline;text-underline-offset:3px}.lang:hover{background:none;color:#1d2a17}.lang:focus-visible{outline-color:#1d2a17}
+.talk{position:fixed;z-index:10;bottom:max(16px,env(safe-area-inset-bottom));right:16px;margin:0;padding:12px 24px;border-radius:999px;font-size:.95rem;line-height:1.35;font-weight:400;text-align:center;text-wrap:balance;box-shadow:0 4px 18px #2b1d1440}
+.talk b{font-weight:800}
+.talk:focus-visible{outline-color:#1d2a17}
+@media(max-width:720px){.talk{right:10px;padding:12px 20px}}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="talk" href="https://wa.me/34699436264?text=%C2%A1Hola%21%20He%20visto%20tu%20web.%20%C2%A1Hablamos%20cuando%20quieras%21%20%3A%29" target="_blank" rel="noopener"><b>¡Hablemos! ❤️</b></a>
+<header class="hero">
+<div class="above"><a class="lang" href="../" hreflang="en" lang="en">English</a><img class="shrub" src="../shrub-cutout.webp" alt="" width="1354" height="910"><div class="in">
+<p class="who">¿Niños + perro + jardín?</p>
+<h1>Desparasitar al perro <span>es solo la mitad del trabajo.</span></h1>
+<div class="stage">
+<p class="chain">
+<span class="s"><span class="fact">Los perros desparasitados siguen soltando huevos de gusano. Las larvas sobreviven años en la tierra.</span></span>
+<span class="s"><span class="fact">Los niños se las tragan. <b class="green">Las larvas se abren paso por sus órganos.</b></span></span>
+<span class="s"><span class="fact">Los niños infectados tienen casi el doble de posibilidades de padecer asma.</span></span>
+<span class="s"><span class="fact"><b class="hot">1 de cada 5 personas en el mundo ha estado infectada. La mayoría ni se enteró.</b></span></span>
+</p>
+<p class="ask">Compruébalo con <a data-ask="https://www.google.com/search?udm=50&amp;q=" href="https://www.google.com/search?udm=50" target="_blank" rel="noopener">Gemini</a> o <a data-ask="https://chatgpt.com/?q=" href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a></p>
+</div>
+</div><img class="train" src="../train-cutout.webp" alt="Un tren de juguete boca abajo en la hierba" width="680" height="430"><img class="worm" src="../poopworm-cutout.webp" alt="Un gusano con cara de preocupación que asoma de una caca de perro" width="640" height="688"></div>
+<svg class="grass" aria-hidden="true"><defs><pattern id="g" width="22" height="26" patternUnits="userSpaceOnUse"><path d="M0 26V12L4 2l3 11 5-9 3 10 4-8 3 6v14z" fill="#507230"/><path d="M0 20h22v6H0z" fill="#507230"/></pattern></defs><rect width="100%" height="26" fill="url(#g)"/></svg>
+</header>
+
+<section class="sowhat" id="so-what"><div class="in">
+<h2>Qué horror. ¿Debería preocuparme?</h2>
+<p>Sí y no.</p>
+<p><b>¿Es raro?</b> No. Es casi el doble de frecuente que ser zurdo.</p>
+<p><b>¿Es peligroso?</b> Para la mayoría, no. Hay quien tiene síntomas, pero a nadie se le ocurre que sea un gusano.</p>
+<p><b>¿Es sano?</b> Larvas durante meses, quizá años, en el hígado y los pulmones; rara vez, en el cerebro. Activan el sistema inmunitario y luego lo manipulan para sobrevivir. Todavía se está investigando qué efectos tiene eso a largo plazo.</p>
+<p>En un estudio con 1.458 niños, el 14 % de los sanos había estado infectado. <b>Entre los que tenían tos crónica o dolores de barriga recurrentes, era el 40 %.</b></p>
+<p class="check">Compruébalo con <a data-facts="https://www.google.com/search?udm=50&amp;q=" href="https://www.google.com/search?udm=50" target="_blank" rel="noopener">Gemini</a> o <a data-facts="https://chatgpt.com/?q=" href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a></p>
+</div></section>
+
+<section class="below intro" id="why"><svg class="soil" aria-hidden="true"><defs><pattern id="d" width="1300" height="14" patternUnits="userSpaceOnUse"><path d="M0 9.6C7.3 9.6 10.1 6.9 17.3 6.9C26.9 6.9 30.5 9.9 40 9.9C47.3 9.9 50.1 3.9 57.3 3.9C64.6 3.9 67.4 7 74.7 7C84.2 7 87.8 3.9 97.3 3.9C106.9 3.9 110.5 7.2 120 7.2C124.2 7.2 125.8 1.7 130 1.7C134.2 1.7 135.8 5.1 140 5.1C149.5 5.1 153.1 2 162.7 2C169.9 2 172.7 9.8 180 9.8C191.8 9.8 196.2 4.7 208 4.7C217.5 4.7 221.1 9.8 230.7 9.8C234.9 9.8 236.5 3.4 240.7 3.4C243.7 3.4 244.9 9.2 248 9.2C255.3 9.2 258.1 5.3 265.3 5.3C270.7 5.3 272.7 10.5 278 10.5C282.2 10.5 283.8 4.1 288 4.1C291.1 4.1 292.3 8.8 295.3 8.8C304.9 8.8 308.5 2.9 318 2.9C329.8 2.9 334.2 7.4 346 7.4C357.8 7.4 362.2 3.5 374 3.5C377.1 3.5 378.3 8 381.3 8C390.9 8 394.5 3 404 3C411.3 3 414.1 9.9 421.3 9.9C428.6 9.9 431.4 4.6 438.7 4.6C450.4 4.6 454.9 11.6 466.7 11.6C478.4 11.6 482.9 4.6 494.7 4.6C504.2 4.6 507.8 8 517.3 8C529.1 8 533.6 4.5 545.3 4.5C549.5 4.5 551.1 6.3 555.3 6.3C564.9 6.3 568.5 1 578 1C581.1 1 582.3 7.4 585.3 7.4C594.9 7.4 598.5 3.8 608 3.8C611.1 3.8 612.3 9.3 615.3 9.3C618.4 9.3 619.6 4 622.7 4C625.7 4 626.9 9.3 630 9.3C634.2 9.3 635.8 5.4 640 5.4C644.2 5.4 645.8 8.8 650 8.8C659.5 8.8 663.1 4.8 672.7 4.8C675.7 4.8 676.9 10 680 10C687.3 10 690.1 5 697.3 5C702.7 5 704.7 9.1 710 9.1C717.3 9.1 720.1 3.6 727.3 3.6C736.9 3.6 740.5 6.8 750 6.8C754.2 6.8 755.8 1 760 1C769.5 1 773.1 6.7 782.7 6.7C786.9 6.7 788.5 3.4 792.7 3.4C804.4 3.4 808.9 7.3 820.7 7.3C826 7.3 828 3.4 833.3 3.4C840.6 3.4 843.4 9.2 850.7 9.2C853.7 9.2 854.9 3.5 858 3.5C869.8 3.5 874.2 10.9 886 10.9C889.1 10.9 890.3 6.7 893.3 6.7C900.6 6.7 903.4 9.3 910.7 9.3C922.4 9.3 926.9 2.4 938.7 2.4C944 2.4 946 8.1 951.3 8.1C958.6 8.1 961.4 4 968.7 4C978.2 4 981.8 6.4 991.3 6.4C994.4 6.4 995.6 2.3 998.7 2.3C1010.4 2.3 1014.9 6.8 1026.7 6.8C1032 6.8 1034 3.8 1039.3 3.8C1044.7 3.8 1046.7 9.2 1052 9.2C1056.2 9.2 1057.8 5.4 1062 5.4C1071.5 5.4 1075.1 8.9 1084.7 8.9C1090 8.9 1092 3.6 1097.3 3.6C1100.4 3.6 1101.6 8.3 1104.7 8.3C1107.7 8.3 1108.9 4.6 1112 4.6C1121.5 4.6 1125.1 9.5 1134.7 9.5C1137.7 9.5 1138.9 6 1142 6C1149.3 6 1152.1 8.8 1159.3 8.8C1162.4 8.8 1163.6 3.4 1166.7 3.4C1172 3.4 1174 7.8 1179.3 7.8C1186.6 7.8 1189.4 1.4 1196.7 1.4C1199.7 1.4 1200.9 6.3 1204 6.3C1207.1 6.3 1208.3 3 1211.3 3C1223.1 3 1227.6 9.4 1239.3 9.4C1242.4 9.4 1243.6 2.8 1246.7 2.8C1250.9 2.8 1252.5 8 1256.7 8C1260.9 8 1262.5 3.6 1266.7 3.6C1269.7 3.6 1270.9 8.2 1274 8.2C1281.3 8.2 1284.1 3.4 1291.3 3.4C1295 3.4 1296.4 9.6 1300 9.6V14H0z" fill="#2b1d14"/></pattern></defs><rect width="100%" height="14" fill="url(#d)"/></svg><div class="in">
+<h2>Vale, ¿y qué hago?</h2>
+<p class="limits">Ninguna pastilla llega a los huevos que hay en tu jardín. Esa es la otra mitad del trabajo.</p>
+<ol class="steps">
+<li><b>Recoge la caca entera, y pronto. Marca el punto exacto.</b> Con este gusano, la caca fresca todavía no contagia. Una vez que se deshace, los huevos se quedan años en la tierra.</li>
+<li><b>Hazle un análisis de heces al perro todos los meses.</b> Los huevos no se ven.</li>
+<li><b>Si da positivo, retira la tierra donde estaba la caca.</b> No hay espray del que te puedas fiar para limpiar la tierra.</li>
+</ol>
+<p class="limits">Si lo haces tú, te mandamos nuestra guía gratis. O déjanoslo a nosotros.</p>
+</div><svg class="soil under" aria-hidden="true"><defs><pattern id="d2" href="#d" patternTransform="translate(-430 0)"/></defs><rect width="100%" height="14" fill="url(#d2)"/></svg></section>
+
+<section class="why" aria-label="Tabla comparativa"><div class="in">
+<h2>Vale, ¿y vosotros cómo lo hacéis?</h2>
+<p class="limits"><b>Nadie puede desinfectar un jardín. Nosotros tampoco.</b> No hay ningún espray fiable para limpiar la tierra, el césped o la grava. Ni siquiera para las herramientas y la piedra hay un método que lo mate todo por sí solo: el calor mata los huevos de gusano redondo, pero no el parvovirus; la lejía mata el parvovirus, pero con los huevos no es de fiar. Por eso retiramos la caca entera y nos aseguramos de no traerte la de otros.</p>
+<table>
+<thead><tr><th scope="col">El problema</th><th scope="col">La naturaleza, a su aire</th><th scope="col">Tu jardinero</th><th scope="col" class="us">Nosotros</th></tr></thead>
+<tbody>
+<tr><th scope="row"><b>Los huevos de gusano redondo</b> viajan en zapatos, herramientas y moscas, y dentro de cualquier animal que coma caca.</th><td data-who="La naturaleza, a su aire"><b>Años.</b> Los rayos UV apenas les afectan. El calor fuerte los mata, pero el césped casi nunca se calienta tanto.</td><td data-who="Tu jardinero">Como mucho, les da un manguerazo a las botas.</td><td data-who="Nosotros" class="us">Cubrezapatos nuevos y un cabezal de rastrillo limpio para cada jardín. Los cabezales usados pasan por agua caliente y después por lejía.</td></tr>
+<tr><th scope="row"><b>El parvovirus</b> puede matar a un cachorro.</th><td data-who="La naturaleza, a su aire"><b>Unos 5 meses al sol, un año o más a la sombra.</b> Los rayos UV lo matan. El calor que mata los huevos de gusano, no.</td><td data-who="Tu jardinero">Mismas botas, siguiente jardín.</td><td data-who="Nosotros" class="us">La misma rutina: el agua caliente es para los huevos; la lejía, para el virus. Nadie puede sacarlo de la tierra de tu jardín, así que te preguntamos si tu perro está vacunado.</td></tr>
+<tr><th scope="row"><b>La giardia</b> les da diarrea a los perros.</th><td data-who="La naturaleza, a su aire"><b>7 u 8 semanas en la hierba,</b> más si hace fresco y hay humedad. Si se seca, dura menos.</td><td data-who="Tu jardinero">Le pasa el cortacésped por encima.</td><td data-who="Nosotros" class="us">Recogemos la caca entera, antes de que se deshaga. Lo que ya está en la hierba solo lo limpia el tiempo.</td></tr>
+<tr><th scope="row"><b>Las larvas de anquilostoma</b> nacen en cuestión de días cuando hace calor y hay humedad. Pueden entrar a través de la piel desnuda.</th><td data-who="La naturaleza, a su aire"><b>Días al descubierto, semanas a la sombra y con humedad.</b> El sol y la sequedad las matan.</td><td data-who="Tu jardinero">No viene lo bastante a menudo.</td><td data-who="Nosotros" class="us">Dejamos para el final las zonas húmedas y con sombra, para no esparcir las larvas. El sol las mata. A la sombra, lo que cuenta es recoger a tiempo.</td></tr>
+<tr><th scope="row"><b>La salmonela</b> contagia desde el primer momento. A las personas les da diarrea.</th><td data-who="La naturaleza, a su aire"><b>Una o dos semanas al descubierto, hasta varios meses en tierra húmeda.</b> El sol y la sequedad la reducen.</td><td data-who="Tu jardinero">Limpia la terraza a manguerazos, hacia el césped.</td><td data-who="Nosotros" class="us">Lavamos la piedra manchada y nunca arrastramos la suciedad al jardín con la manguera. La lejía funciona sobre la piedra ya limpia, no en la tierra.</td></tr>
+<tr><th scope="row"><b>Nadie está obligado a desparasitar a un gato.</b> Es 3 veces más probable que su caca contagie gusanos redondos que la de un perro.</th><td data-who="La naturaleza, a su aire"><b>Un año o más.</b> Los gatos tienen su propio gusano redondo, y entierran los huevos de ese gusano en la tierra de tu jardín.</td><td data-who="Tu jardinero">Al cavar, entierra la caca en el parterre.</td><td data-who="Nosotros" class="us">También recogemos la caca de gato. La tratamos toda como infectada, retiramos la tierra que ha estado en contacto con ella y te avisamos de que la hemos encontrado.</td></tr>
+<tr><th scope="row"><b>Los gatos pueden traer toxoplasma.</b> Es raro, pero grave en el embarazo.</th><td data-who="La naturaleza, a su aire"><b>Más de un año a la sombra.</b> En tierra seca, la mayor parte muere en unos 3 meses.</td><td data-who="Tu jardinero">No lo busca.</td><td data-who="Nosotros" class="us">La tierra en contacto con la caca se va con ella. Si el toxoplasma ya se ha mezclado con más tierra, nadie puede eliminarlo.</td></tr>
+<tr><th scope="row"><b>La caca deja restos,</b> aunque se recoja.</th><td data-who="La naturaleza, a su aire"><b>La lluvia los arrastra a la tierra.</b> Las bacterias y los virus van desapareciendo. Los huevos de gusano se quedan.</td><td data-who="Tu jardinero">Nada.</td><td data-who="Nosotros" class="us">Marcamos cada punto y analizamos las heces de tu perro todos los meses. Si un análisis da positivo, retiramos la tierra de los puntos marcados desde el último negativo.</td></tr>
+<tr><th scope="row"><b>La caca blanda no se puede retirar al 100 %.</b></th><td data-who="La naturaleza, a su aire"><b>Se seca y parece que ya no está.</b> Los huevos de gusano se quedan años en la tierra.</td><td data-who="Tu jardinero">Le da un manguerazo y contamina todo el jardín.</td><td data-who="Nosotros" class="us">Evitamos que se extienda, retiramos todo lo posible y seguimos pendientes de ese punto.</td></tr>
+</tbody>
+</table>
+</div></section>
+
+<section class="below qa" id="questions"><svg class="soil" aria-hidden="true"><defs><pattern id="d3" href="#d" patternTransform="translate(-870 0)"/></defs><rect width="100%" height="14" fill="url(#d3)"/></svg><div class="in">
+<h2>Preguntas y respuestas</h2>
+<details open><summary>¿Cada cuánto venís y cuánto cuesta?</summary><p>El servicio arranca dentro de poco, y de verdad, de verdad que necesito tu ayuda para concretar los detalles. <a href="https://wa.me/34699436264?text=%C2%A1Hola%21%20He%20visto%20tu%20web.%20%C2%A1Hablamos%20cuando%20quieras%21%20%3A%29" target="_blank" rel="noopener">Déjame entrevistarte</a>. Te lo agradecería un montón. No te voy a vender nada, prometido. ❤️</p></details>
+<details><summary>¿Puedo hacerlo yo?</summary><p>Sí. No nos vamos a guardar información para ganar unos euros. Un jardín limpio beneficia a todo el vecindario. Escríbenos y te mandamos la misma guía que reciben nuestros clientes, y te respondemos a todas las preguntas que tengas.</p></details>
+<details><summary>¿Y si al perro se le escapa en casa?</summary><p>Te damos una guía y te decimos qué productos son los adecuados. Una regla para empezar: nunca eches lejía sobre el pis. Juntos pueden desprender un gas tóxico.</p></details>
+<details><summary>Mi perro está desparasitado. ¿No basta con eso?</summary><p>Ayuda mucho, así que sigue haciéndolo. Pero tiene tres límites:</p>
+<ul>
+<li><b>La propia pastilla.</b> Ninguna puede eliminar todos los gusanos, en todas sus fases, de todo el cuerpo del perro.</li>
+<li><b>La frecuencia.</b> Una pastilla mata los gusanos que tu perro tiene ese día en el intestino. Después no lo protege. En un estudio con perros desparasitados cada tres meses, 1 de cada 3 cogió gusanos redondos de todas formas a lo largo de un año. La pastilla adecuada, todos los meses, cubre la mayor parte de ese hueco en la protección, pero los veterinarios son prudentes con las pastillas mensuales, porque los gusanos pueden hacerse resistentes.</li>
+<li><b>Lo que ya está fuera.</b> Ninguna pastilla llega a los huevos una vez que han salido. La única forma de eliminarlos es analizar las heces todos los meses y saber dónde hay que retirar la tierra. Con los gatos no esperamos a ningún análisis: tratamos toda su caca como infectada y retiramos la tierra que ha estado en contacto con ella. Ayuda que las cacas de gato sean pequeñas.</li>
+</ul>
+<p>Un análisis de heces periódico puede sustituir a las pastillas antiparasitarias de rutina, pero no a la prevención de la filaria. Pregúntale a tu veterinario qué le conviene a tu perro. <a id="ask-worming" href="https://www.google.com/search?udm=50" target="_blank" rel="noopener">Qué dicen los estudios sobre la desparasitación</a></p></details>
+<details><summary>¿De verdad es peligroso?</summary><p>Cada vez que una persona toca un patógeno, es como tirar los dados. Cuanto más contacto y más bajas las defensas, mayor es el riesgo. No esterilizamos tu jardín. Nos aseguramos de que tiréis los dados muchas menos veces.</p>
+<p>Y el gusano es un hecho, no una teoría. 1 de cada 5 personas en el mundo lo ha tenido; en Europa, 1 de cada 10. Las larvas pueden pasar meses, quizá años, moviéndose por el cuerpo; pueden llegar al hígado, los pulmones, los ojos y el cerebro, y causar inflamación. <a href="https://www.google.com/search?q=toxocara+canis+humanos+asma+enfermedad+autoinmune&amp;oq=toxocara+canis+humanos+asma+enfermedad+autoinmune" target="_blank" rel="noopener">Búscalo por tu cuenta</a></p></details>
+<details><summary>Mi hijo tiene una tos o un dolor de barriga que le vuelve una y otra vez. ¿Será esto?</summary><p>Probablemente no, pero pregúntale a su médico. Hay un análisis de sangre para esto.</p></details>
+<details><summary>¿Es un problema aquí en Valencia?</summary><p>En 14 parques de la ciudad, alrededor de 1 de cada 9 muestras de tierra tenía huevos de gusano redondo. En las zonas infantiles no había ninguno. En España las cifras van del 4 % al 17 %, según el lugar y el momento.</p></details>
+<details><summary>¿Y si mi perro se pone malo?</summary><p>Te damos un protocolo claro y fácil de seguir que te ayuda a decidir con conocimiento de causa. También hay un botiquín solo para el perro, que se vende aparte. Además, seleccionamos productos que hacen la vida más fácil y más segura.</p></details>
+<details><summary>Estoy embarazada. ¿Es un peligro el perro?</summary><p>Pregúntale a tu médico por la toxoplasmosis. Viene de los gatos, no de los perros, y más a menudo de la carne poco hecha que de un jardín. Si encontramos caca de gato, te avisamos el mismo día.</p></details>
+<details><summary>¿Podéis evitar que entren gatos?</summary><p>Es difícil. Por muy buena valla que pongas, saltan desde los árboles y los edificios. Los productos de nuestra web, respetuosos con los animales, sí funcionan, pero cuenta con menos visitas, no con cero. Lo que sigan dejando los gatos, lo recogemos nosotros. Y el arenero de los niños, siempre tapado.</p></details>
+<details><summary>¿Adónde va la caca?</summary><p>A tu cubo de basura, a buen recaudo. Si nos la lleváramos, pasaría a ser legalmente un residuo del que tendríamos que responder, y deshacerse de él sale muy caro.</p></details>
+<details><summary>¿Sois veterinarios?</summary><p>No. Buscamos veterinarios y pediatras que colaboren con nosotros, auditen nuestro trabajo y hagan posibles, por ejemplo, los análisis de laboratorio.</p></details>
+</div></section>
+<script>
+// The question is built from the subtitle, so it always matches the page.
+const studies=`
+
+Antes de responder, consulta estos estudios sobre el gusano redondo (Toxocara):
+- Los perros desparasitados siguen soltando huevos: 111 perros desparasitados cada 3 meses, un 32 % al año se infectó con Toxocara, un 57 % expulsó huevos de gusano al menos una vez. https://pubmed.ncbi.nlm.nih.gov/16374614/
+- 1 de cada 5 personas: anticuerpos en el 19 % de 265.327 personas, 71 países. https://pubmed.ncbi.nlm.nih.gov/31856156/
+- Asma en niños: odds ratio de 1,91, 17 estudios. https://pubmed.ncbi.nlm.nih.gov/29573999/
+- Años en la tierra: https://pubmed.ncbi.nlm.nih.gov/26152039/
+- Años en el cuerpo: https://pubmed.ncbi.nlm.nih.gov/32381197/`;
+const q=encodeURIComponent('Esto describe un tema complejo con muy pocas palabras y muy sencillas. Teniendo eso en cuenta, ¿es verdad? -- '+[...document.querySelectorAll('.fact')].map(f=>f.textContent).join(' ')+studies);
+document.querySelectorAll('[data-ask]').forEach(a=>a.href=a.dataset.ask+q);
+// The green section sends its facts with the context the short text leaves out, and the study behind each.
+const facts=`Una web para dueños de perros dice esto sobre Toxocara, el gusano redondo de perros y gatos, cuando infecta a las personas. La web usa pocas palabras, y sencillas. Lee primero los estudios y luego dime con palabras sencillas: ¿son correctas en lo esencial las afirmaciones, y qué añadirías?
+
+1. La infección es frecuente. Se encontraron anticuerpos, señal de infección en algún momento de la vida, en el 19 % de 265.327 personas de 71 países: https://pubmed.ncbi.nlm.nih.gov/31856156/ Es casi el doble de frecuente que ser zurdo, alrededor del 10,6 %: https://pubmed.ncbi.nlm.nih.gov/32237881/
+2. Para la mayoría de la gente no es peligrosa. Muchos no tienen síntomas: https://pubmed.ncbi.nlm.nih.gov/35247580/ Otros tienen síntomas corrientes que rara vez se relacionan con un gusano: https://pubmed.ncbi.nlm.nih.gov/2895221/
+3. Las larvas no pueden llegar a adultas en las personas. Viajan por el hígado y los pulmones, rara vez por el cerebro: https://www.cdc.gov/toxocariasis/hcp/clinical-overview/index.html Sobreviven durante meses, quizá años: https://pubmed.ncbi.nlm.nih.gov/32381197/
+4. Provocan una reacción inmunitaria: https://pubmed.ncbi.nlm.nih.gov/31379304/ e influyen en ella para sobrevivir: https://pubmed.ncbi.nlm.nih.gov/36502886/ Los efectos a largo plazo todavía se están investigando: https://pubmed.ncbi.nlm.nih.gov/42138692/
+5. En 1.458 niños, se encontraron anticuerpos en el 14 % de los sanos y en alrededor del 40 % de los que tenían tos crónica o dolor de barriga recurrente. Es una asociación, no una prueba de causa: https://pubmed.ncbi.nlm.nih.gov/26384456/`;
+document.querySelectorAll('[data-facts]').forEach(a=>a.href=a.dataset.facts+encodeURIComponent(facts));
+// The worming link in the Q&A asks Google's AI these questions, with the sources to read first.
+const worming=`Lee estas publicaciones antes de responder:
+- Perros desparasitados cada 3 meses: https://pubmed.ncbi.nlm.nih.gov/16374614/
+- Antiparasitarios y larvas latentes en los tejidos del perro: https://pubmed.ncbi.nlm.nih.gov/39763735/
+- Milbemicina contra gusanos redondos jóvenes: https://pubmed.ncbi.nlm.nih.gov/18201825/
+- Resistencia a los fármacos en anquilostomas: https://pubmed.ncbi.nlm.nih.gov/36520649/
+- Guía de los veterinarios europeos sobre desparasitación (ESCCAP, en español): https://www.esccap.es/wp-content/uploads/2022/03/ESCCAP-1-6ed.pdf
+
+Luego responde con palabras sencillas y di de qué publicación sale cada respuesta:
+1. ¿Hay alguna pastilla antiparasitaria que pueda eliminar todos los gusanos redondos (Toxocara), en todas sus fases, de todo el cuerpo de un perro?
+2. ¿Protege la pastilla al perro después? ¿Cuántos perros desparasitados cada 3 meses se infectan igualmente?
+3. ¿Cubre ese hueco en la protección desparasitar todos los meses, y por qué son prudentes con ello los veterinarios?
+4. ¿Pueden los análisis de heces periódicos sustituir a la desparasitación rutinaria? ¿Y a la prevención de la filaria?`;
+document.getElementById('ask-worming').href+='&q='+encodeURIComponent(worming);
+// Subtitle: at the top of the page one scroll gesture down (wheel, swipe or key) reveals exactly one more line, however big the gesture.
+// Lines stay once shown, and the page scrolls normally after the last one. The scrollbar, Home, End and Tab are left alone and show everything.
+const lines=[...document.querySelectorAll('.s')],stage=document.querySelector('.stage'),ask=document.querySelector('.ask');
+let at=0,stepped=0;
+const show=()=>{lines.forEach((l,i)=>l.classList.toggle('on',i<=at));ask.classList.toggle('on',at===lines.length-1)};
+const all=()=>{at=lines.length-1;show()};
+stage.addEventListener('focusin',all);
+addEventListener('scroll',()=>{if(scrollY>hold()+80)all()},{passive:true});
+// On very short screens the page first moves just enough to show the whole subtitle.
+const hold=()=>Math.max(0,Math.ceil(stage.getBoundingClientRect().bottom+scrollY+12-innerHeight));
+const can=d=>d>0&&at<lines.length-1&&scrollY<=hold()+2;
+const step=d=>{if(!can(d))return;at+=d;stepped=performance.now();show();if(hold())scrollTo({top:hold(),behavior:'smooth'})};
+// Wheel and trackpad: events less than 150 ms apart are one gesture. Someone who keeps turning gets one line every 0.9 s.
+let last=0,dir=0,ours=false;
+addEventListener('wheel',e=>{
+  if(e.ctrlKey||!e.deltaY||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
+  const now=performance.now(),d=Math.sign(e.deltaY),fresh=now-last>150||d!==dir;
+  last=now;dir=d;
+  if(fresh){ours=can(d);if(ours)step(d)}
+  else if(ours&&now-stepped>900&&(e.deltaMode||Math.abs(e.deltaY)>=40))step(d);
+  if(ours&&e.cancelable)e.preventDefault();
+},{passive:false});
+// Touch: one swipe, one line.
+let y0=0,swipe='';
+addEventListener('touchstart',e=>{y0=e.touches[0].clientY;swipe=e.touches.length>1?'native':''},{passive:true});
+addEventListener('touchmove',e=>{
+  const dy=y0-e.touches[0].clientY;
+  if(e.touches.length>1||!dy)return;
+  if(!swipe)swipe=can(Math.sign(dy))?'ours':'native';
+  if(swipe==='native')return;
+  if(e.cancelable)e.preventDefault();
+  if(swipe==='ours'&&Math.abs(dy)>24){step(Math.sign(dy));swipe='done'}
+},{passive:false});
+addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.altKey||e.metaKey||e.target.closest('summary'))return;
+  const d=e.key===' '?(e.shiftKey?-1:1):{ArrowDown:1,PageDown:1,ArrowUp:-1,PageUp:-1}[e.key];
+  if(!d||!can(d))return;
+  e.preventDefault();
+  if(!e.repeat||performance.now()-stepped>900)step(d);
+});
+// Measure the finished box once, without animation, and keep that much room free.
+const room=()=>{stage.style.minHeight='';stage.classList.add('still','full');const h=stage.offsetHeight;stage.classList.remove('full');stage.style.minHeight=h+'px';stage.offsetHeight;stage.classList.remove('still')};
+show();room();addEventListener('load',room);addEventListener('resize',room);
+// Q&A: opening one answer calmly closes the others. The question you tapped stays where it is on the screen.
+const items=[...document.querySelectorAll('.qa details')],calm=matchMedia('(prefers-reduced-motion:reduce)').matches?0:450;
+items.forEach(d=>{const a=document.createElement('div');a.className='a';a.append(...[...d.children].slice(1));d.append(a);d.a=a});
+const slide=(d,open)=>{
+  const a=d.a,from=d.open?a.offsetHeight:0;
+  if(d.move)d.move.cancel();
+  d.classList.toggle('closing',!open);d.open=true;
+  const to=open?a.offsetHeight:0,m=d.move=a.animate([{height:from+'px',opacity:open&&!from?0:1},{height:to+'px',opacity:open?1:0}],{duration:calm,easing:'ease-in-out',fill:'forwards'});
+  m.onfinish=()=>{if(!open)d.open=false;d.classList.remove('closing');d.move=null;m.cancel()};
+};
+let hands=0;['wheel','touchmove'].forEach(t=>addEventListener(t,()=>hands=1,{passive:true}));
+items.forEach(d=>d.querySelector('summary').addEventListener('click',e=>{
+  e.preventDefault();
+  const opening=!d.open||d.classList.contains('closing'),q=e.currentTarget,top=q.getBoundingClientRect().top,end=performance.now()+calm+60;
+  if(opening)items.forEach(o=>{if(o!==d&&o.open&&!o.classList.contains('closing'))slide(o,false)});
+  slide(d,opening);
+  hands=0;
+  const stay=()=>{if(hands)return;const off=q.getBoundingClientRect().top-top;if(Math.abs(off)>.5)scrollBy(0,off);if(performance.now()<end)requestAnimationFrame(stay)};
+  stay();
+}));
+</script>
+</body>
+</html>
