@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>You worm the dog. Who worms the garden?</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{font:400 1.2rem/1.5 "Avenir Next",Avenir,"Segoe UI",Ubuntu,system-ui,sans-serif;color:#1d2a17;background:#2b1d14}
+.hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
+.in{width:100%;max-width:1180px;margin:0 auto;padding:0 clamp(20px,5vw,56px)}
+.above{overflow:hidden;background:#dfe8c8;position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:clamp(48px,10vh,120px) 0}
+h1{color:#5f7a4a;font-size:clamp(1.6rem,8.2vw,4.5rem);line-height:1.05;letter-spacing:-.035em;font-weight:800;text-wrap:balance}
+h1 span{display:block}
+.chain{margin-top:clamp(24px,4vh,40px);max-width:calc(63ch + 80px);padding:26px 40px;margin-left:-40px;border-radius:64px;background:#f8faee80;font-size:clamp(1.25rem,2.3vw,1.65rem);line-height:1.42}
+.grass{display:block;position:relative;width:100%;height:26px;margin-top:-26px}
+.shrub{position:absolute;left:64%;bottom:8px;height:88%;width:auto;max-width:none;transform:translateX(-50%);opacity:.12}
+.above .in{position:relative}
+.train{position:absolute;left:max(24px,calc(50vw - 660px));bottom:10px;width:260px;height:auto}
+.worm{position:absolute;right:max(24px,calc(50vw - 660px));bottom:10px;width:260px;height:auto}
+.below{flex:1;color:#f3e8da;padding:clamp(48px,10vh,104px) 0;
+background:#2b1d14}
+a{display:inline-block;margin-top:20px;padding:14px 26px;border-radius:6px;background:#ffd27a;color:#2b1d14;font-weight:700;text-decoration:none}
+a:hover{background:#ffe2a8}a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.ask{display:block;margin-top:8px;font-size:.9rem;font-style:italic}
+.ask a{display:inline;margin:0;padding:4px 0;background:none;color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.ask a:hover{background:none;color:#456628}.ask a:focus-visible{outline-color:#1d2a17}
+.hot{color:#d9600f}.green{color:#5f7a4a}
+@media(max-width:1330px){.above{padding-bottom:270px}.worm,.train{width:min(210px,41vw)}}
+@media(max-width:1330px){.chain{margin-left:0}}
+@media(max-width:720px){.ask{font-size:.85rem}.chain{margin:24px -10px 0;padding:22px 24px;border-radius:36px}body{font-size:1.08rem}}
+.why{background:#f8faee;color:#1d2a17;padding:clamp(40px,8vh,80px) 0}
+.below h2{color:#ffd27a;font-size:clamp(1.8rem,3.6vw,2.9rem);line-height:1.1;letter-spacing:-.02em;font-weight:800;margin-bottom:28px}
+.qa details{border-top:1px solid #5e4636;max-width:820px}.qa details:last-child{border-bottom:1px solid #5e4636}
+.qa summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;padding:18px 0;font-weight:700}
+.qa summary::-webkit-details-marker{display:none}.qa summary::after{content:"+";color:#ffd27a;font-size:1.5rem;line-height:1.2}.qa details[open] summary::after{content:"\2212"}
+.qa summary:hover{color:#ffd27a}.qa summary:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.qa details p,.qa ul{max-width:62ch;margin:0 40px 14px 0}.qa ul{padding-left:1.2em}.qa li{margin-bottom:10px}.qa details>:last-child{margin-bottom:24px}
+.qa p a{display:inline;margin:0;padding:0;background:none;color:#ffd27a;font-weight:600;text-decoration:underline;text-underline-offset:3px}.qa p a:hover{background:none;color:#fff}
+.limits{max-width:68ch}.limits b{font-weight:700}
+.why table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:1.05rem;line-height:1.4}
+.why th,.why td{padding:20px 14px;text-align:left;vertical-align:top;font-weight:400}
+.why thead th{font-weight:700;padding-top:14px;padding-bottom:14px}
+.why tbody tr{border-top:1px solid #c9d5b0}
+.why th:first-child{padding-left:0;width:23%}.why th:nth-child(2){width:27%}.why th:nth-child(3){width:19%}
+.why .us{background:#dfe8c8}
+.why thead .us{border-radius:14px 14px 0 0}.why tbody tr:last-child .us{border-radius:0 0 14px 14px}
+@media(max-width:960px){.why tbody tr:first-child{border-top:0}.why table,.why tbody,.why tr,.why th,.why td{display:block}.why th:first-child{width:auto}.why thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.why tbody tr{padding:24px 0}.why tbody th{padding:0 0 10px;font-size:1.2rem}.why td{padding:8px 0}.why td::before{content:attr(data-who);display:block;font-size:.9rem;font-weight:700;color:#5f7a4a}.why td.us,.why tbody tr:last-child .us{margin-top:8px;padding:14px 16px;border-radius:14px}.why .us::before{color:#1d2a17}}
+.talk{position:fixed;z-index:10;top:16px;right:16px;margin:0;padding:12px 24px;border-radius:999px;font-size:.95rem;line-height:1.35;font-weight:400;text-align:center;text-wrap:balance;box-shadow:0 4px 18px #2b1d1440}
+.talk b{font-weight:800}.talk.small .more{display:none}
+.talk:focus-visible{outline-color:#1d2a17}
+@media(max-width:720px){.talk{top:10px;right:10px;padding:10px 20px;font-size:.85rem}}
+@media(max-width:1330px){.above{padding-top:120px}}
+</style>
+</head>
+<body>
+<a class="talk" href="https://wa.me/34699436264?text=Hey%2C%20I%20have%20seen%20your%20site%2C%20I%27m%20happy%20to%20chat%21%20%3A%29" target="_blank" rel="noopener"><span class="more">We need interviews to bring this service to Valencia. </span><b>Let’s talk! ❤️</b></a>
+<header class="hero">
+<div class="above"><img class="shrub" src="shrub-cutout.webp" alt="" width="1354" height="910"><div class="in">
+<h1>You worm the dog. <span>Who worms the garden?</span></h1>
+<p class="chain"><span class="facts">Wormed dogs still drop worm eggs. Larvae survive in soil for years. Kids swallow them. <b class="green">Larvae burrow through major organs.</b> Trigger the immune system. Infected kids have nearly twice the odds of asthma. <b class="hot">1 in 5 people worldwide has been infected. Most never knew.</b></span> <span class="ask">Ask <a data-ask="https://www.google.com/search?udm=50&amp;q=" href="https://www.google.com/search?udm=50" target="_blank" rel="noopener">Gemini</a> or <a data-ask="https://chatgpt.com/?q=" href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a><!-- HIDDEN until the testimonies and research pages exist, then bring back: , or read <a href="testimonies.html#vets">vet</a> or <a href="testimonies.html#pediatricians">ped</a> testimonies, or <a href="research.html">research</a> --></span></p>
+</div><img class="train" src="train-cutout.webp" alt="A toy train lying upside down in the grass" width="680" height="430"><img class="worm" src="poopworm-cutout.webp" alt="A worried worm sticking out of a dog poop" width="640" height="688"></div>
+<svg class="grass" aria-hidden="true"><defs><pattern id="g" width="22" height="26" patternUnits="userSpaceOnUse"><path d="M0 26V12L4 2l3 11 5-9 3 10 4-8 3 6v14z" fill="#5d8138"/><path d="M0 20h22v6H0z" fill="#2b1d14"/></pattern></defs><rect width="100%" height="26" fill="url(#g)"/></svg>
+</header>
+
+<section class="below intro" id="why"><div class="in">
+<h2>Why us?</h2>
+<p class="limits"><b>Nobody can disinfect a garden. Neither can we.</b> No spray reliably cleans soil, grass or gravel. Even on tools and stone, no single method kills everything: heat kills roundworm eggs but not parvovirus, and bleach kills parvovirus but can’t be trusted with the eggs. So we take the poop away whole, and make sure we don’t bring in anyone else’s.</p>
+</div></section>
+
+<section class="why" aria-label="Comparison table"><div class="in">
+<table>
+<thead><tr><th scope="col">The problem</th><th scope="col">Nature, left alone</th><th scope="col">Your gardener</th><th scope="col" class="us">Us</th></tr></thead>
+<tbody>
+<tr><th scope="row"><b>Roundworm eggs</b> travel on shoes, tools and flies, and in anything that eats poop.</th><td data-who="Nature, left alone"><b>Years.</b> UV barely touches them. Strong heat kills them, but a lawn hardly ever gets that hot.</td><td data-who="Your gardener">Hoses the boots, at best.</td><td data-who="Us" class="us">Fresh shoe covers and a clean rake head for every garden. Used rake heads go through hot water, then bleach.</td></tr>
+<tr><th scope="row"><b>Parvovirus</b> can kill a puppy.</th><td data-who="Nature, left alone"><b>About 5 months in sun, a year or more in shade.</b> UV kills it. The heat that kills worm eggs doesn’t.</td><td data-who="Your gardener">Same boots, next garden.</td><td data-who="Us" class="us">Same routine: the hot water is for the eggs, the bleach for the virus. Nobody can get it out of your soil, so we ask if your dog is vaccinated.</td></tr>
+<tr><th scope="row"><b>Giardia</b> gives dogs diarrhea.</th><td data-who="Nature, left alone"><b>7 to 8 weeks in grass,</b> longer if it’s cool and damp. Drying out shortens it.</td><td data-who="Your gardener">Mows over it.</td><td data-who="Us" class="us">We pick it up whole, before it breaks up. What’s already in the grass, only time clears.</td></tr>
+<tr><th scope="row"><b>Hookworm larvae</b> hatch within days in warm, damp weather. They can get in through bare skin.</th><td data-who="Nature, left alone"><b>Days in the open, weeks in damp shade.</b> Sun and drying kill them.</td><td data-who="Your gardener">Comes too rarely.</td><td data-who="Us" class="us">We clear damp shade last, so we don’t spread it. Sun kills the larvae. In shade, picking up in time is what counts.</td></tr>
+<tr><th scope="row"><b>Salmonella</b> is infectious right away. It gives people diarrhea.</th><td data-who="Nature, left alone"><b>A week or two in open ground, up to months in damp soil.</b> Sun and drying cut it down.</td><td data-who="Your gardener">Hoses the patio, into the lawn.</td><td data-who="Us" class="us">We wash soiled stone and never hose it into the garden. Bleach works on clean stone, not on soil.</td></tr>
+<tr><th scope="row"><b>Nobody has to worm a cat.</b> Their poop is 3x more likely contagious with roundworm.</th><td data-who="Nature, left alone"><b>A year or more.</b> Cats have their own roundworm, and they bury its eggs in your soil.</td><td data-who="Your gardener">Digs it into the flower bed.</td><td data-who="Us" class="us">We pick up cat poop too. We treat all of it as infected, remove the soil it touches, and tell you we found it.</td></tr>
+<tr><th scope="row"><b>Cats can bring in toxoplasma.</b> Rare, but serious in pregnancy.</th><td data-who="Nature, left alone"><b>Over a year in shade.</b> In dry soil most of it dies in about 3 months.</td><td data-who="Your gardener">Doesn’t look for it.</td><td data-who="Us" class="us">The soil the poop touches goes with it. Once it’s mixed in further, nobody can clear it.</td></tr>
+<tr><th scope="row"><b>Poop leaves residue,</b> even when it’s picked up.</th><td data-who="Nature, left alone"><b>Rain washes it into the soil.</b> Bacteria and viruses fade. Worm eggs stay.</td><td data-who="Your gardener">Nothing.</td><td data-who="Us" class="us">We mark every spot and test your dog monthly. If a test is positive, we remove the soil at the spots marked since the last clean one.</td></tr>
+<tr><th scope="row"><b>Loose stool can’t be removed 100%.</b></th><td data-who="Nature, left alone"><b>It dries and looks gone.</b> Worm eggs stay in the soil for years.</td><td data-who="Your gardener">Hoses it down, contaminating the entire garden.</td><td data-who="Us" class="us">We contain it, remove as much as possible, and track the spot.</td></tr>
+</tbody>
+</table>
+</div></section>
+
+<section class="below qa" id="questions"><div class="in">
+<h2>Q&amp;A</h2>
+<details><summary>Can I DIY this?</summary><p>Yes. We will not withhold info to make a buck. A clean garden helps the whole community. Get in touch with us, and we will send you the same guide our clients get, and answer any questions you have.</p></details>
+<details><summary>What about accidents indoors?</summary><p>We give you a guide and name the right products. One rule to start with: never use bleach on urine. Together they can give off poisonous gas.</p></details>
+<details><summary>My dog is wormed. Isn’t that enough?</summary><p>It helps a lot, so keep doing it. But it has three limits:</p>
+<ul>
+<li><b>The tablet itself.</b> None of them can remove all worms, in every stage, from the dog’s entire body.</li>
+<li><b>How often.</b> A tablet kills the worms your dog has in its intestines that day. It doesn’t protect the dog afterwards. In one study, 1 in 3 dogs wormed every three months still caught roundworm within a year. The right tablet every month closes most of that gap, but vets are careful with monthly tablets, because worms can become resistant.</li>
+<li><b>What’s already out.</b> No tablet reaches eggs once they are out. Only by testing monthly and knowing where to remove the soil can the eggs be removed. With cats we don’t wait for a test: we treat all their poop as infected and remove the soil it touches. It helps that it’s small.</li>
+</ul>
+<p>A regular stool test can take the place of routine worming tablets, but not of heartworm prevention. Ask your vet what fits your dog. <a id="ask-worming" href="https://www.google.com/search?udm=50" target="_blank" rel="noopener">What the research says about worming</a></p></details>
+<details><summary>Is this really dangerous?</summary><p>Every time a person touches a pathogen, it’s a roll of the dice. The more contact and the weaker the immune system, the higher the risk. We don’t sterilize your garden. We make sure the dice are rolled far less often.</p>
+<p>And the worm is a fact, not a theory. 1 in 5 people worldwide has been infected, 1 in 10 in Europe. The larvae can move through the body for years, reach the liver, lungs, eyes and brain, and cause inflammation. <a href="https://www.google.com/search?q=toxocara+canis+human+asthma+autoimmune+disease&amp;oq=toxocara+canis+human+asthma+autoimmune+disease" target="_blank" rel="noopener">Look it up yourself</a></p></details>
+<details><summary>Is it a problem here in Valencia?</summary><p>In 14 city parks, about 1 in 9 soil samples had roundworm eggs. The playgrounds had none. Numbers in Spain vary between 4% and 17%, depending on location and time.</p></details>
+<details><summary>What if my dog gets sick?</summary><p>We give you a clear, simple-to-follow protocol that helps you make informed decisions. There is also a first aid box just for the dog, sold separately. We also curate products that make life easier and safer.</p></details>
+<details><summary>I’m pregnant. Is the dog a danger?</summary><p>Ask your doctor about toxoplasmosis. It comes from cats, not dogs, and more often from undercooked meat than from a garden. If we find cat poop, we tell you the same day.</p></details>
+<details><summary>Can you keep cats out?</summary><p>Cats are hard to keep out. Even if you put up an elaborate fence, they jump across from trees and buildings. The cruelty-free products on our site do work, but expect fewer visits, not none. What cats still leave, we pick up. Keep the sandpit covered, always.</p></details>
+<details><summary>Where does the poop go?</summary><p>Into your bin, safely stored. If we took it away, it would legally become waste we have to answer for, and getting rid of it has a steep cost.</p></details>
+<details><summary>Are you vets?</summary><p>No. We are looking for vets and pediatricians to partner with us, audit our work and make things like lab tests possible.</p></details>
+</div></section>
+<script>
+// The question is built from the subtitle, so it always matches the page.
+const studies=`
+
+Look up these studies about roundworm (Toxocara) before answering:
+- Wormed dogs still drop eggs: 111 dogs wormed every 3 months, 32% a year infected with Toxocara, 57% passed worm eggs at least once. https://pubmed.ncbi.nlm.nih.gov/16374614/
+- 1 in 5 people: antibodies in 19% of 265,327 people, 71 countries. https://pubmed.ncbi.nlm.nih.gov/31856156/
+- Asthma in children: odds ratio 1.91, 17 studies. https://pubmed.ncbi.nlm.nih.gov/29573999/
+- Years in soil: https://pubmed.ncbi.nlm.nih.gov/26152039/
+- Years in the body: https://pubmed.ncbi.nlm.nih.gov/32381197/`;
+const q=encodeURIComponent('This describes a complex topic in very few, simple words. With that in mind, is it true? -- '+document.querySelector('.facts').textContent.trim()+studies);
+document.querySelectorAll('[data-ask]').forEach(a=>a.href=a.dataset.ask+q);
+// The worming link in the Q&A asks Google's AI these questions, with the sources to read first.
+const worming=`Read these publications before answering:
+- Dogs wormed every 3 months: https://pubmed.ncbi.nlm.nih.gov/16374614/
+- Worming drugs and larvae resting in the dog's tissues: https://pubmed.ncbi.nlm.nih.gov/39763735/
+- Milbemycin against young roundworms: https://pubmed.ncbi.nlm.nih.gov/18201825/
+- Drug resistance in hookworm: https://pubmed.ncbi.nlm.nih.gov/36520649/
+- European vets' guideline on worming (ESCCAP, in Spanish): https://www.esccap.es/wp-content/uploads/2022/03/ESCCAP-1-6ed.pdf
+
+Then answer in simple words, and say which publication each answer comes from:
+1. Can any worming tablet remove all roundworms (Toxocara), in every stage, from a dog's entire body?
+2. Does a tablet protect the dog afterwards? How many dogs wormed every 3 months still get infected?
+3. Does worming every month close that gap, and why are vets careful with it?
+4. Can regular stool tests take the place of routine worming? And of heartworm prevention?`;
+document.getElementById('ask-worming').href+='&q='+encodeURIComponent(worming);
+// The pill shows its full text at the top of the page, and only "Let’s talk! ❤️" once you scroll.
+// It opens again when the Q&A reaches the top of the window, or at the end of the page on screens too tall for that.
+const talk=document.querySelector('.talk'),qa=document.getElementById('questions'),fit=()=>talk.classList.toggle('small',scrollY>80&&qa.getBoundingClientRect().top>=1&&scrollY+innerHeight<document.documentElement.scrollHeight-2);
+addEventListener('scroll',fit,{passive:true});addEventListener('resize',fit);fit();
+</script>
+</body>
+</html>
