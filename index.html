@@ -16,17 +16,25 @@ h1 span{display:block}
 .grass{display:block;position:relative;width:100%;height:26px;margin-top:-26px}
 .shrub{position:absolute;left:64%;bottom:8px;height:88%;width:auto;max-width:none;transform:translateX(-50%);opacity:.12}
 .above .in{position:relative}
-.train{position:absolute;left:max(24px,calc(50vw - 660px));bottom:10px;width:260px;height:auto}
-.worm{position:absolute;right:max(24px,calc(50vw - 660px));bottom:10px;width:260px;height:auto}
+.train{position:absolute;left:max(24px,calc(50vw - 660px));bottom:10px;width:130px;height:auto;opacity:.3}
+.worm{position:absolute;right:max(24px,calc(50vw - 660px));bottom:10px;width:130px;height:auto;opacity:.3}
 .below{flex:1;color:#f3e8da;padding:clamp(48px,10vh,104px) 0;
 background:#2b1d14}
 a{display:inline-block;margin-top:20px;padding:14px 26px;border-radius:6px;background:#ffd27a;color:#2b1d14;font-weight:700;text-decoration:none}
 a:hover{background:#ffe2a8}a:focus-visible{outline:3px solid #fff;outline-offset:3px}
-.ask{display:block;margin-top:8px;font-size:.9rem;font-style:italic}
+.ask{font-size:.9rem;font-style:italic}
+.facts i{font-style:inherit}
+.s{border-radius:4px;background:linear-gradient(#ffe3a0,#ffe3a0) no-repeat 0 0/0% 100%;transition:background-size .9s ease-in-out,color .9s ease-in-out,-webkit-text-stroke-width .9s ease-in-out}.ask a{transition:-webkit-text-stroke-width .9s ease-in-out}
+.s.on{background-size:100% 100%}
+@media(prefers-reduced-motion:reduce){.s,.ask a{transition:none}}
 .ask a{display:inline;margin:0;padding:4px 0;background:none;color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .ask a:hover{background:none;color:#456628}.ask a:focus-visible{outline-color:#1d2a17}
-.hot{color:#d9600f}.green{color:#5f7a4a}
-@media(max-width:1330px){.above{padding-bottom:270px}.worm,.train{width:min(210px,41vw)}}
+/* Bold and color appear when the highlight first reaches a sentence. The bold is a thin outline, so the letters keep their width and no line jumps. */
+.chain b,.chain .ask a{font-weight:400}
+.s,.ask a{-webkit-text-stroke:0 currentColor}
+.green.seen,.hot .seen,.ask.seen a{-webkit-text-stroke-width:.045em}
+.green.seen{color:#5f7a4a}.hot .seen{color:#d9600f}
+@media(max-width:1330px){.above{padding-bottom:150px}.worm,.train{width:min(105px,20.5vw)}}
 @media(max-width:1330px){.chain{margin-left:0}}
 @media(max-width:720px){.ask{font-size:.85rem}.chain{margin:24px -10px 0;padding:22px 24px;border-radius:36px}body{font-size:1.08rem}}
 .why{background:#f8faee;color:#1d2a17;padding:clamp(40px,8vh,80px) 0}
@@ -58,7 +66,7 @@ a:hover{background:#ffe2a8}a:focus-visible{outline:3px solid #fff;outline-offset
 <header class="hero">
 <div class="above"><img class="shrub" src="shrub-cutout.webp" alt="" width="1354" height="910"><div class="in">
 <h1>You worm the dog. <span>Who worms the garden?</span></h1>
-<p class="chain"><span class="facts">Wormed dogs still drop worm eggs. Larvae survive in soil for years. Kids swallow them. <b class="green">Larvae burrow through major organs.</b> Trigger the immune system. Infected kids have nearly twice the odds of asthma. <b class="hot">1 in 5 people worldwide has been infected. Most never knew.</b></span> <span class="ask">Ask <a data-ask="https://www.google.com/search?udm=50&amp;q=" href="https://www.google.com/search?udm=50" target="_blank" rel="noopener">Gemini</a> or <a data-ask="https://chatgpt.com/?q=" href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a><!-- HIDDEN until the testimonies and research pages exist, then bring back: , or read <a href="testimonies.html#vets">vet</a> or <a href="testimonies.html#pediatricians">ped</a> testimonies, or <a href="research.html">research</a> --></span></p>
+<p class="chain"><span class="facts"><i class="s">Wormed dogs still drop worm eggs.</i> <i class="s">Larvae survive in soil for years.</i> <i class="s">Kids swallow them.</i> <b class="green s">Larvae burrow through major organs.</b> <i class="s">Trigger the immune system.</i> <i class="s">Infected kids have nearly twice the odds of asthma.</i> <b class="hot"><i class="s">1 in 5 people worldwide has been infected.</i> <i class="s">Most never knew.</i></b></span> <span class="ask s">Fact check with <a data-ask="https://www.google.com/search?udm=50&amp;q=" href="https://www.google.com/search?udm=50" target="_blank" rel="noopener">Gemini</a> or <a data-ask="https://chatgpt.com/?q=" href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a><!-- HIDDEN until the testimonies and research pages exist, then bring back: , or read <a href="testimonies.html#vets">vet</a> or <a href="testimonies.html#pediatricians">ped</a> testimonies, or <a href="research.html">research</a> --></span></p>
 </div><img class="train" src="train-cutout.webp" alt="A toy train lying upside down in the grass" width="680" height="430"><img class="worm" src="poopworm-cutout.webp" alt="A worried worm sticking out of a dog poop" width="640" height="688"></div>
 <svg class="grass" aria-hidden="true"><defs><pattern id="g" width="22" height="26" patternUnits="userSpaceOnUse"><path d="M0 26V12L4 2l3 11 5-9 3 10 4-8 3 6v14z" fill="#5d8138"/><path d="M0 20h22v6H0z" fill="#2b1d14"/></pattern></defs><rect width="100%" height="26" fill="url(#g)"/></svg>
 </header>
@@ -131,6 +139,44 @@ Then answer in simple words, and say which publication each answer comes from:
 3. Does worming every month close that gap, and why are vets careful with it?
 4. Can regular stool tests take the place of routine worming? And of heartworm prevention?`;
 document.getElementById('ask-worming').href+='&q='+encodeURIComponent(worming);
+// Highlight: at the top of the page one scroll gesture (wheel, swipe or key) moves it exactly one sentence, however big the gesture.
+// The page itself starts to scroll with the first gesture after the last sentence. The scrollbar, Home and End are left alone.
+const lines=[...document.querySelectorAll('.s')],chain=document.querySelector('.chain');
+let at=0,stepped=0;
+const show=()=>lines.forEach((l,i)=>{l.classList.toggle('on',i===at);if(i<=at)l.classList.add('seen')});
+// On very short screens the page first moves just enough to show the whole subtitle.
+const hold=()=>Math.max(0,Math.ceil(chain.getBoundingClientRect().bottom+scrollY+12-innerHeight));
+const can=d=>scrollY<=hold()+2&&(d>0?at<lines.length-1:at>0);
+const step=d=>{if(!can(d))return;at+=d;stepped=performance.now();show();if(hold())scrollTo({top:hold(),behavior:'smooth'})};
+// Wheel and trackpad: events less than 150 ms apart are one gesture. Someone who keeps turning gets one sentence every 0.9 s.
+let last=0,dir=0,ours=false;
+addEventListener('wheel',e=>{
+  if(e.ctrlKey||!e.deltaY||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
+  const now=performance.now(),d=Math.sign(e.deltaY),fresh=now-last>150||d!==dir;
+  last=now;dir=d;
+  if(fresh){ours=can(d);if(ours)step(d)}
+  else if(ours&&now-stepped>900&&(e.deltaMode||Math.abs(e.deltaY)>=40))step(d);
+  if(ours&&e.cancelable)e.preventDefault();
+},{passive:false});
+// Touch: one swipe, one sentence.
+let y0=0,swipe='';
+addEventListener('touchstart',e=>{y0=e.touches[0].clientY;swipe=e.touches.length>1?'native':''},{passive:true});
+addEventListener('touchmove',e=>{
+  const dy=y0-e.touches[0].clientY;
+  if(e.touches.length>1||!dy)return;
+  if(!swipe)swipe=can(Math.sign(dy))?'ours':'native';
+  if(swipe==='native')return;
+  if(e.cancelable)e.preventDefault();
+  if(swipe==='ours'&&Math.abs(dy)>24){step(Math.sign(dy));swipe='done'}
+},{passive:false});
+addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.altKey||e.metaKey||e.target.closest('summary'))return;
+  const d=e.key===' '?(e.shiftKey?-1:1):{ArrowDown:1,PageDown:1,ArrowUp:-1,PageUp:-1}[e.key];
+  if(!d||!can(d))return;
+  e.preventDefault();
+  if(!e.repeat||performance.now()-stepped>900)step(d);
+});
+show();
 // The pill shows its full text at the top of the page, and only "Let’s talk! ❤️" once you scroll.
 // It opens again when the Q&A reaches the top of the window, or at the end of the page on screens too tall for that.
 const talk=document.querySelector('.talk'),qa=document.getElementById('questions'),fit=()=>talk.classList.toggle('small',scrollY>80&&qa.getBoundingClientRect().top>=1&&scrollY+innerHeight<document.documentElement.scrollHeight-2);
